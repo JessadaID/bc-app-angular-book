@@ -1,0 +1,22 @@
+import { inject, Injectable } from '@angular/core';
+import { environment } from '../../environments/environment.development';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { Category } from '../interfaces/category';
+
+@Injectable({
+  providedIn: 'root',
+})
+
+export class CategoriesService {
+  private readonly apiUrl = environment.apiUrl;
+  private readonly http = inject(HttpClient);
+
+  public index(): Observable<Category[]> {
+    return this.http.get<Category[]>(`${this.apiUrl}/categories`);
+  }
+
+  public get(id: number): Observable<Category> {
+    return this.http.get<Category>(`${this.apiUrl}/categories/${id}`);
+  }
+}

@@ -1,0 +1,225 @@
+<body class="bg-white text-black">
+  
+  <!-- Header -->
+  <header class="border-b border-black">
+    <div class="max-w-7xl mx-auto px-6 py-8">
+      <h1 class="text-4xl font-bold tracking-tight">AUTHORS</h1>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-7xl mx-auto px-6 py-12">
+    
+    <!-- Search & Filter -->
+    <div class="mb-12 space-y-6">
+      <div class="flex items-center border border-black px-4 py-3">
+        <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+        </svg>
+        <input 
+          type="text" 
+          placeholder="Search authors..." 
+          class="flex-1 outline-none bg-transparent"
+        />
+      </div>
+      
+      <div class="flex gap-4">
+        <button class="px-6 py-2 border-2 border-black bg-black text-white hover:bg-white hover:text-black transition-colors">
+          All
+        </button>
+        <button class="px-6 py-2 border border-black bg-white text-black hover:bg-black hover:text-white transition-colors">
+          Fiction
+        </button>
+        <button class="px-6 py-2 border border-black bg-white text-black hover:bg-black hover:text-white transition-colors">
+          Non-Fiction
+        </button>
+        <button class="px-6 py-2 border border-black bg-white text-black hover:bg-black hover:text-white transition-colors">
+          Poetry
+        </button>
+      </div>
+    </div>
+
+    <!-- Authors Grid -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      
+      <!-- Author Card 1 -->
+      <div class="border border-black bg-white hover:bg-black hover:text-white transition-colors group cursor-pointer">
+        <div class="aspect-square bg-gray-100 border-b border-black overflow-hidden">
+          <img 
+            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop" 
+            alt="Haruki Murakami"
+            class="w-full h-full object-cover "
+          />
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-bold mb-2">Haruki Murakami</h3>
+          <p class="text-sm mb-4 opacity-70">Japan · Fiction</p>
+          <div class="flex items-center justify-between text-sm border-t border-black pt-4 group-hover:border-white">
+            <span>15 Books</span>
+            <span>Franz Kafka Prize</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Author Card 2 -->
+      <div class="border border-black bg-white hover:bg-black hover:text-white transition-colors group cursor-pointer">
+        <div class="aspect-square bg-gray-100 border-b border-black overflow-hidden">
+          <img 
+            src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&h=400&fit=crop" 
+            alt="Margaret Atwood"
+            class="w-full h-full object-cover "
+          />
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-bold mb-2">Margaret Atwood</h3>
+          <p class="text-sm mb-4 opacity-70">Canada · Fiction</p>
+          <div class="flex items-center justify-between text-sm border-t border-black pt-4 group-hover:border-white">
+            <span>18 Books</span>
+            <span>Booker Prize</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Author Card 3 -->
+      <div class="border border-black bg-white hover:bg-black hover:text-white transition-colors group cursor-pointer">
+        <div class="aspect-square bg-gray-100 border-b border-black overflow-hidden">
+          <img 
+            src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=400&fit=crop" 
+            alt="Yuval Noah Harari"
+            class="w-full h-full object-cover "
+          />
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-bold mb-2">Yuval Noah Harari</h3>
+          <p class="text-sm mb-4 opacity-70">Israel · Non-Fiction</p>
+          <div class="flex items-center justify-between text-sm border-t border-black pt-4 group-hover:border-white">
+            <span>4 Books</span>
+            <span>Polonsky Prize</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Author Card 4 -->
+      <div class="border border-black bg-white hover:bg-black hover:text-white transition-colors group cursor-pointer">
+        <div class="aspect-square bg-gray-100 border-b border-black overflow-hidden">
+          <img 
+            src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&h=400&fit=crop" 
+            alt="Chimamanda Ngozi Adichie"
+            class="w-full h-full object-cover "
+          />
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-bold mb-2">Chimamanda Ngozi Adichie</h3>
+          <p class="text-sm mb-4 opacity-70">Nigeria · Fiction</p>
+          <div class="flex items-center justify-between text-sm border-t border-black pt-4 group-hover:border-white">
+            <span>7 Books</span>
+            <span>MacArthur Fellow</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Author Card 5 -->
+      <div class="border border-black bg-white hover:bg-black hover:text-white transition-colors group cursor-pointer">
+        <div class="aspect-square bg-gray-100 border-b border-black overflow-hidden">
+          <img 
+            src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&h=400&fit=crop" 
+            alt="Malcolm Gladwell"
+            class="w-full h-full object-cover "
+          />
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-bold mb-2">Malcolm Gladwell</h3>
+          <p class="text-sm mb-4 opacity-70">Canada · Non-Fiction</p>
+          <div class="flex items-center justify-between text-sm border-t border-black pt-4 group-hover:border-white">
+            <span>7 Books</span>
+            <span>APA Award</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Author Card 6 -->
+      <div class="border border-black bg-white hover:bg-black hover:text-white transition-colors group cursor-pointer">
+        <div class="aspect-square bg-gray-100 border-b border-black overflow-hidden">
+          <img 
+            src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&h=400&fit=crop" 
+            alt="Elena Ferrante"
+            class="w-full h-full object-cover "
+          />
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-bold mb-2">Elena Ferrante</h3>
+          <p class="text-sm mb-4 opacity-70">Italy · Fiction</p>
+          <div class="flex items-center justify-between text-sm border-t border-black pt-4 group-hover:border-white">
+            <span>10 Books</span>
+            <span>Strega Prize</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Author Card 7 -->
+      <div class="border border-black bg-white hover:bg-black hover:text-white transition-colors group cursor-pointer">
+        <div class="aspect-square bg-gray-100 border-b border-black overflow-hidden">
+          <img 
+            src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&h=400&fit=crop" 
+            alt="Ta-Nehisi Coates"
+            class="w-full h-full object-cover "
+          />
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-bold mb-2">Ta-Nehisi Coates</h3>
+          <p class="text-sm mb-4 opacity-70">USA · Non-Fiction</p>
+          <div class="flex items-center justify-between text-sm border-t border-black pt-4 group-hover:border-white">
+            <span>3 Books</span>
+            <span>National Book Award</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Author Card 8 -->
+      <div class="border border-black bg-white hover:bg-black hover:text-white transition-colors group cursor-pointer">
+        <div class="aspect-square bg-gray-100 border-b border-black overflow-hidden">
+          <img 
+            src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&h=400&fit=crop" 
+            alt="Sally Rooney"
+            class="w-full h-full object-cover "
+          />
+        </div>
+        <div class="p-6">
+          <h3 class="text-xl font-bold mb-2">Sally Rooney</h3>
+          <p class="text-sm mb-4 opacity-70">Ireland · Fiction</p>
+          <div class="flex items-center justify-between text-sm border-t border-black pt-4 group-hover:border-white">
+            <span>3 Books</span>
+            <span>Costa Novel Award</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Pagination -->
+    <div class="mt-12 flex justify-center items-center gap-2">
+      <button class="px-4 py-2 border border-black hover:bg-black hover:text-white transition-colors">
+        ← Prev
+      </button>
+      <button class="px-4 py-2 border-2 border-black bg-black text-white">
+        1
+      </button>
+      <button class="px-4 py-2 border border-black hover:bg-black hover:text-white transition-colors">
+        2
+      </button>
+      <button class="px-4 py-2 border border-black hover:bg-black hover:text-white transition-colors">
+        3
+      </button>
+      <button class="px-4 py-2 border border-black hover:bg-black hover:text-white transition-colors">
+        Next →
+      </button>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-black mt-20">
+    <div class="max-w-7xl mx-auto px-6 py-8">
+      <p class="text-center text-sm opacity-70">© 2024 Authors Directory. All rights reserved.</p>
+    </div>
+  </footer>

@@ -1,0 +1,41 @@
+<body class="flex bg-gray-50">
+
+    <aside class="bg-white text-black w-56 min-h-screen p-0 flex flex-col border-r border-gray-200">
+        
+        <div class="py-4 px-6 mb-4 border-b border-gray-200">
+            <h2 class="text-lg font-bold tracking-widest uppercase text-gray-800">PROJECT ALPHA</h2>
+        </div>
+
+        <nav class="flex-grow">
+            <ul>
+                <li>
+                    <a routerLink="/books" class="block py-3 px-6 text-sm font-medium transition duration-150 hover:bg-gray-100 text-gray-500">
+                        Books
+                    </a>
+                </li>
+                
+                <li>
+                    <a routerLink="/authors" class="block py-3 px-6 text-sm font-medium transition duration-150 hover:bg-gray-100 text-gray-500">
+                        Authors
+                    </a>
+                </li>
+                <li>
+                    <a routerLink="/categories" class="block py-3 px-6 text-sm font-medium transition duration-150 hover:bg-gray-100 text-gray-500">
+                        Categories
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="mt-auto border-t border-gray-200">
+             <a href="#" class="block py-3 px-6 text-sm transition duration-150 text-gray-500 hover:bg-gray-100 hover:text-black">
+                Logout
+            </a>
+        </div>
+    </aside>
+
+    <main class="flex-1 p-10">
+        <router-outlet></router-outlet>
+    </main>
+
+</body>
