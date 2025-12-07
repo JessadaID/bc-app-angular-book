@@ -13,10 +13,10 @@ export class CategoriesService {
   private readonly http = inject(HttpClient);
 
   public index(): Observable<Category[]> {
-    return this.http.get<Category[]>(`${this.apiUrl}/categories`);
+    return this.http.get<Category[]>(`${this.apiUrl}/api/v1/categories`);
   }
 
   public get(id: number): Observable<Category> {
-    return this.http.get<Category>(`${this.apiUrl}/categories/${id}`);
+    return this.http.get<Category>(`${this.apiUrl}/api/v1/categories/${id}`);
   }
 }

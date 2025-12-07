@@ -1,5 +1,6 @@
 import { Component, inject } from '@angular/core';
 import { CategoriesService } from '../../services/categories.service';
+import { toSignal } from '@angular/core/rxjs-interop';
 
 @Component({
   selector: 'app-categories',
@@ -9,5 +10,6 @@ import { CategoriesService } from '../../services/categories.service';
 })
 export class Categories {
   private readonly categoryService = inject(CategoriesService);
-
+  public categories = toSignal(this.categoryService.index())
+  
 }
