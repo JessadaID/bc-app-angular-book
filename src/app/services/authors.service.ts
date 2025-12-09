@@ -19,6 +19,10 @@ export class AuthorsService {
       return this.http.get<Author>(`${this.apiUrl}/api/v1/authors/${id}`);
     }
 
+    public create( author: Author): Observable<Author>{
+      return this.http.post<Author>(`${this.apiUrl}/api/v1/authors`,author);
+    }
+
     public update(id: number, author: Author): Observable<Author> {
       return this.http.put<Author>(`${this.apiUrl}/api/v1/authors/${id}`, author);
     }

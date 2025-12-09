@@ -20,6 +20,10 @@ export class CategoriesService {
     return this.http.get<Category>(`${this.apiUrl}/api/v1/categories/${id}`);
   }
 
+  public create( category: Category): Observable<Category>{
+    return this.http.post<Category>(`${this.apiUrl}/api/v1/categories`,category);
+  }
+
   public update(id: number, category: Category): Observable<Category> {
     return this.http.put<Category>(`${this.apiUrl}/api/v1/categories/${id}`, category);
   }
