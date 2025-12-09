@@ -20,6 +20,11 @@ export class AuthorsService {
     }
 
     public update(id: number, author: Author): Observable<Author> {
-    return this.http.put<Author>(`${this.apiUrl}/api/v1/authors/${id}`, author);
+      return this.http.put<Author>(`${this.apiUrl}/api/v1/authors/${id}`, author);
+    }
+
+    public delete(id: number): Observable<Author> {
+      return this.http.delete<Author>(`${this.apiUrl}/api/v1/authors/${id}`);
+    }
   }
-}
+

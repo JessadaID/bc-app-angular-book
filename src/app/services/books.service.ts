@@ -22,4 +22,8 @@ export class BooksService {
     public update(id: number, book: Book): Observable<Book> {
       return this.http.put<Book>(`${this.apiUrl}/api/v1/books/${id}`, book);
     }
+
+    public delete(id: number): Observable<Book> {
+      return this.http.delete<Book>(`${this.apiUrl}/api/v1/books/${id}`);
+    }
 }
