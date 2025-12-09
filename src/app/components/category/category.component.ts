@@ -21,8 +21,7 @@ export class CategoryComponent {
     this.initForm();
   }
   public closeDialog():void{
-    const data = {status : 'success'}
-    this.dialog.close(data)
+    this.dialog.close()
   }
 
     private initForm():void{

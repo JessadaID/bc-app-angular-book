@@ -24,7 +24,7 @@ export class CategoriesComponent {
   );
 
   public openDialog(category:Category):void {
-    const dialogRef = this.dialog.open(CategoryComponent, {height:'400px',width:'600px'})
+    const dialogRef = this.dialog.open(CategoryComponent, {width:'600px'})
 
     // ส่งข้อมูลไป dialog
     dialogRef.componentInstance.category = category;

@@ -38,8 +38,7 @@ export class AuthorComponent implements OnInit {
     )
   }
 
-  // public closeDialog():void{
-  //   const data = {status : 'success'}
-  //   const dialogref = this.dialog.close(data)
-  // }
+  public closeDialog():void{
+    this.dialog.close()
+  }
 }

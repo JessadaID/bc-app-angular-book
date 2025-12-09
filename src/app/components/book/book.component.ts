@@ -27,8 +27,7 @@ export class BookComponent implements OnInit{
     this.initForm();
   }
   public closeDialog():void{
-    const data = {status : 'success'}
-    this.dialog.close(data)
+    this.dialog.close()
   }
 
     private initForm():void{
