@@ -1,13 +1,14 @@
 import { Routes } from '@angular/router';
-import { Layout } from './components/layout/layout';
-import { Books } from './components/books/books';
-import { Authors } from './components/authors/authors';
-import { Categories } from './components/categories/categories';
+import { LayoutComponent } from './components/layout/layout.component';
+import { BooksComponent } from './components/books/books.component';
+import { AuthorsComponent } from './components/authors/authors.component';
+import { CategoriesComponent } from './components/categories/categories.component';
+import { Testbug } from './components/testbug/testbug';
 
 export const routes: Routes = [
   {
     path: '',
-    component: Layout,
+    component: LayoutComponent,
     children:[
       {
         path:'',
@@ -16,15 +17,19 @@ export const routes: Routes = [
       },
       {
         path:'books',
-        component:Books,
+        component:BooksComponent,
       },
       {
         path:'authors',
-        component:Authors,
+        component:AuthorsComponent,
       },
       {
         path:'categories',
-        component:Categories,
+        component:CategoriesComponent,
+      },
+      {
+        path:'testbug',
+        component:Testbug,
       },
     ]
   },

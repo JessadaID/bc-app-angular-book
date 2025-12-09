@@ -26,12 +26,12 @@
 
     <!-- Main Categories -->
     <div class="mb-16">
-      <h2 class="text-2xl font-bold mb-6 border-b border-black pb-3">MAIN CATEGORIES</h2>
+      <h2 class="text-2xl font-bold mb-6 border-b border-black pb-3 ">MAIN CATEGORIES</h2>
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         
          @for (category of categories() ; track category.id) {
                   <!-- Category Card 1 -->
-        <div class="border border-black bg-white hover:bg-black hover:text-white transition-colors group cursor-pointer" id={{category.id}}>
+        <div (click)="openDialog(category)" class="border border-black bg-white hover:bg-black hover:text-white transition-colors group cursor-pointer" id={{category.id}}>
           <div class="aspect-video bg-gray-100 border-b border-black overflow-hidden">
             <img 
               src="{{ category.image_url }}"

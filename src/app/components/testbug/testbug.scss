@@ -1,0 +1,40 @@
+@import url('https://fonts.googleapis.com/css2?family=Prompt:wght@400;700&display=swap');
+   
+    .choice-button {
+        transition: transform 0.1s ease, box-shadow 0.1s ease;
+        font-size: 3rem; /* Large emoji size */
+        line-height: 1;
+        padding: 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+ 
+    .choice-button:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    }
+ 
+    .choice-button:active {
+        transform: translateY(0);
+        box-shadow: none;
+    }
+ 
+    .glow-green {
+        box-shadow: 0 0 20px rgba(52, 211, 163, 0.8);
+    }
+ 
+    .glow-red {
+        box-shadow: 0 0 20px rgba(239, 68, 68, 0.8);
+    }
+   
+    /* บั๊ก: คลาสเริ่มต้นที่ไม่รู้จัก ไม่มีผลกับ CSS */
+    .buggy-class-one, .buggy-class-two {
+        border-style: dashed;
+        border-color: purple;
+        border-width: 5px;
+    }
+ 
+    .card-bg {
+        background: linear-gradient(145deg, #ffffff, #f0f0f0);
+    }

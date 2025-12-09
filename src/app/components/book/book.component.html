@@ -1,0 +1,53 @@
+<div class="p-8">
+        <form [formGroup]="bookForm" (ngSubmit)="updateBook()">
+          <div>
+            <label class="block text-sm font-medium text-gray-700 my-2">Book Name</label>
+            <input
+              type="text"
+              id="authorname"
+              placeholder="Enter author name"
+              formControlName="title"
+              class="w-full px-4 py-3 border border-gray-300  focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            />
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700 my-2">description</label>
+            <textarea formControlName="description" id="bookdescription" rows="5" cols="40" placeholder="Enter your comments here..." class="w-full px-4 py-3 border border-gray-300  focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-sm font-medium text-gray-700 my-2">Category</label>
+            <select formControlName="category_id" class="w-full px-4 py-3 border border-gray-300  focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+              <option value="" disabled>-- Select a Category --</option>
+              @for (category of categories(); track category.id){
+                <option [value]="category.id">{{category.name}}</option>
+              }
+            </select>
+          </div>
+
+          <!-- <div>
+            <label class="block text-sm font-medium text-gray-700 my-2">Category</label>
+            <input
+              type="text"
+              id="authorimage"
+              placeholder="example : https://picture123.com"
+              formControlName="category.name"
+              class="w-full px-4 py-3 border border-gray-300  focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+            />
+          </div> -->
+
+          <div>
+
+          </div>
+
+          <div class=" flex justify-end">
+            <button
+              type="submit"
+              class="border border-black hover:text-white hover:bg-black transition-colors text-black py-2 px-4 my-2 "
+            >
+              Save Book
+            </button>
+          </div>
+        </form>
+</div>

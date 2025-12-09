@@ -18,4 +18,8 @@ export class BooksService {
     public get(id: number): Observable<Book> {
       return this.http.get<Book>(`${this.apiUrl}/api/v1/books/${id}`);
     }
+
+    public update(id: number, book: Book): Observable<Book> {
+      return this.http.put<Book>(`${this.apiUrl}/api/v1/books/${id}`, book);
+    }
 }

@@ -1,0 +1,66 @@
+<div class="p-4 md:p-8 min-h-screen bg-gray-100 flex items-start justify-center" style="font-family: 'Prompt', sans-serif;">
+      <div class="card-bg w-full max-w-4xl rounded-2xl shadow-2xl p-6 md:p-10 border border-gray-200 mt-10">
+       
+        <h1 class="text-4xl font-bold text-center text-indigo-700 mb-2">เกมเป่ายิ้งฉุบ (RPS)</h1>
+        <p class="text-center text-gray-500 mb-6">เล่นเพื่อเอาชนะคอมพิวเตอร์!</p>
+ 
+        <!-- Current Score and Results -->
+        <div class="flex flex-col md:flex-row justify-between items-center bg-indigo-50 p-4 rounded-xl mb-6 shadow-inner">
+            <div class="text-center p-2 md:border-r md:border-indigo-200 w-full">
+                <p class="text-sm text-indigo-700 font-medium">คะแนนของคุณ</p>
+                <!-- บั๊กตรรกะ: userScore เป็น string ทำให้เกิด String Concatenation -->
+                <p class="text-4xl font-extrabold text-indigo-800">{{ userScore() }}</p>
+            </div>
+            <div class="text-center p-2 mt-2 md:mt-0 w-full">
+                <p class="text-sm text-indigo-700 font-medium">สถิติชนะ/แพ้/เสมอ</p>
+                <!-- บั๊กตรรกะ: สถิติ Draws จะว่างเปล่า และ Wins เป็น string -->
+                <p class="text-2xl font-bold text-indigo-600">
+                    W: {{ stats().wins }} / L: {{ stats().losses }} / D: {{ stats().draws || 0 }}
+                </p>
+            </div>
+        </div>
+ 
+        <!-- Result Message Area -->
+        <div class="text-center mb-8 h-16 flex items-center justify-center">
+            <p class="text-2xl md:text-3xl font-extrabold" [class]="resultClass()">{{ resultMessage() }}</p>
+        </div>
+ 
+        <!-- Choices Display -->
+        <div class="flex justify-around items-center mb-8 p-4 bg-gray-50 rounded-xl shadow-md">
+            <div class="text-center">
+                <p class="text-lg font-bold text-indigo-600 mb-2">ผู้เล่น</p>
+                <div [class]="playerChoiceClass()" class="choice-button bg-white rounded-xl shadow-lg border border-gray-300 w-24 h-24 md:w-32 md:h-32">
+                    {{ playerChoiceDisplay() }}
+                </div>
+            </div>
+            <div class="text-5xl font-extrabold text-indigo-400 mx-4">VS</div>
+            <div class="text-center">
+                <p class="text-lg font-bold text-indigo-600 mb-2">คอมพิวเตอร์</p>
+                <div [class]="computerChoiceClass()" class="choice-button bg-white rounded-xl shadow-lg border border-gray-300 w-24 h-24 md:w-32 md:h-32">
+                    {{ computerChoiceDisplay() }}
+                </div>
+            </div>
+        </div>
+ 
+        <!-- Player Buttons -->
+        <div class="grid grid-cols-3 gap-4">
+            <button (click)="play('rock')" class="choice-button bg-red-400 text-white rounded-xl shadow-lg hover:bg-red-500">
+                <span title="ค้อน">✊</span>
+            </button>
+            <button (click)="play('paper')" class="choice-button bg-blue-400 text-white rounded-xl shadow-lg hover:bg-blue-500">
+                <span title="กระดาษ">✋</span>
+            </button>
+            <button (click)="play('scissors')" class="choice-button bg-green-400 text-white rounded-xl shadow-lg hover:bg-green-500">
+                <span title="กรรไกร">✌️</span>
+            </button>
+        </div>
+       
+        <!-- Reset Button -->
+        <div class="mt-6 flex justify-center">
+             <button (click)="resetGame()" class="py-2 px-6 bg-gray-300 text-gray-700 font-semibold rounded-lg hover:bg-gray-400 transition duration-150">
+                 เริ่มเกมใหม่ / ล้างสถิติ
+             </button>
+        </div>
+       
+      </div>
+    </div>

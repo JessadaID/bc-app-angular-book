@@ -4,9 +4,9 @@ import { RouterLink, RouterOutlet } from '@angular/router';
 @Component({
   selector: 'app-layout',
   imports: [RouterOutlet,RouterLink],
-  templateUrl: './layout.html',
-  styleUrl: './layout.scss',
+  templateUrl: './layout.component.html',
+  styleUrl: './layout.component.scss',
 })
-export class Layout {
+export class LayoutComponent {
 
 }

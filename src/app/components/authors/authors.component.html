@@ -44,7 +44,7 @@
       
       @for (author of authors() ; track author.id) {
       <!-- Author Card 1 -->
-      <div class="border border-black bg-white hover:bg-black hover:text-white transition-colors group cursor-pointer">
+      <div (click)="openDialog(author)" class="border border-black bg-white hover:bg-black hover:text-white transition-colors group cursor-pointer">
         <div class="aspect-square bg-gray-100 border-b border-black overflow-hidden">
           <img 
             src="{{ author.image_url }}" 
