@@ -39,7 +39,16 @@ export class CategoryComponent {
 
   public updateCategory():void{
     this.dialog.close(
-      this.categoryForm.value,
+      {
+        method:'update',
+        data:this.categoryForm.value
+      }
     )
+  }
+
+  public deleteCategory():void{
+    this.dialog.close({
+      method:'delete'
+    })
   }
 }

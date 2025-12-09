@@ -31,9 +31,15 @@ export class BooksComponent {
     // ส่งข้อมูลไป dialog
     dialogRef.componentInstance.book = book;
     dialogRef.afterClosed().subscribe((result)=>{
-      if (result){
-        // เรียกใช้ service update
+      
+      if (result?.method == 'update'){
         this.bookService.update(book.id,result).pipe(tap(()=>{
+        this.refresh.update((v)=>
+          v+1
+        )
+      })).subscribe();
+      }else if (result?.method == 'delete'){
+        this.bookService.delete(book.id).pipe(tap(()=>{
           this.refresh.update((v)=>
             v+1
           )

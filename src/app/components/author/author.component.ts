@@ -34,8 +34,17 @@ export class AuthorComponent implements OnInit {
 
   public updateAuthor():void{
     this.dialog.close(
-      this.authorForm.value,
+      {
+        method:'update',
+        data:this.authorForm.value
+      }
     )
+  }
+
+  public deleteAuthor():void{
+    this.dialog.close({
+      method:'delete'
+    })
   }
 
   public closeDialog():void{

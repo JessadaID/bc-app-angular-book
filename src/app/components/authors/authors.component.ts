@@ -32,12 +32,18 @@ export class AuthorsComponent {
 
     dialogRef.afterClosed().subscribe((result)=>{
       // เรียกใช้ service update
-      if (result){
+      if (result?.method == 'update'){
         this.AuthorsService.update(author.id,result).pipe(tap(()=>{
         this.refresh.update((v)=>
           v+1
         )
       })).subscribe();
+      }else if (result?.method == 'delete'){
+        this.AuthorsService.delete(author.id).pipe(tap(()=>{
+          this.refresh.update((v)=>
+            v+1
+          )
+        })).subscribe();
       }
     })
   }

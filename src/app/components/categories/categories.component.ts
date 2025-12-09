@@ -1,7 +1,7 @@
 import { Component, inject, signal } from '@angular/core';
 import { CategoriesService } from '../../services/categories.service';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
-import { MatDialog} from '@angular/material/dialog';
+import { MatDialog } from '@angular/material/dialog';
 import { Category } from '../../interfaces/category';
 import { CategoryComponent } from '../category/category.component';
 import { switchMap, tap } from 'rxjs';
@@ -23,23 +23,32 @@ export class CategoriesComponent {
     }
   );
 
-  public openDialog(category:Category):void {
-    const dialogRef = this.dialog.open(CategoryComponent, {width:'600px'})
+  public openDialog(category: Category): void {
+    const dialogRef = this.dialog.open(CategoryComponent, { width: '600px' });
 
     // ส่งข้อมูลไป dialog
     dialogRef.componentInstance.category = category;
 
-
-    dialogRef.afterClosed().subscribe((result)=>{
-      if (result){
-        // เรียกใช้ service update
-        this.categoryService.update(category.id,result).pipe(tap(()=>{
-          this.refresh.update((v)=>
-            v+1
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result?.method == 'update') {
+        this.categoryService
+          .update(category.id, result)
+          .pipe(
+            tap(() => {
+              this.refresh.update((v) => v + 1);
+            })
           )
-        })).subscribe();
+          .subscribe();
+      } else if (result?.method == 'delete') {
+        this.categoryService
+          .delete(category.id)
+          .pipe(
+            tap(() => {
+              this.refresh.update((v) => v + 1);
+            })
+          )
+          .subscribe();
       }
-    })
-
+    });
   }
 }

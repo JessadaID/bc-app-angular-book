@@ -46,7 +46,16 @@ export class BookComponent implements OnInit{
 
   public updateBook():void{
     this.dialog.close(
-      this.bookForm.value,
+      {
+        method:'update',
+        data:this.bookForm.value
+      }
     )
+  }
+
+  public deleteBook():void{
+    this.dialog.close({
+      method:'delete'
+    })
   }
 }
