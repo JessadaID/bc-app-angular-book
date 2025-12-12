@@ -23,6 +23,23 @@ export class CategoriesComponent {
     }
   );
 
+  public createCategory(): void {
+    const dialogRef = this.dialog.open(CategoryComponent, { width: '600px' });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result?.data) {
+        this.categoryService
+          .create(result.data)
+          .pipe(
+            tap(() => {
+              this.refresh.update((v) => v + 1);
+            })
+          )
+          .subscribe();
+      }
+    });
+  }
+
   public openDialog(category: Category): void {
     const dialogRef = this.dialog.open(CategoryComponent, { width: '600px' });
 
@@ -32,7 +49,7 @@ export class CategoriesComponent {
     dialogRef.afterClosed().subscribe((result) => {
       if (result?.method == 'update') {
         this.categoryService
-          .update(category.id, result)
+          .update(category.id, result.data)
           .pipe(
             tap(() => {
               this.refresh.update((v) => v + 1);

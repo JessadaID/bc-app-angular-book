@@ -22,29 +22,48 @@ export class AuthorsComponent {
       initialValue: [],
     }
   );
- 
 
-  public openDialog(author:Author):void {
-    const dialogRef = this.dialog.open(AuthorComponent, {width:'600px'})
+  public createAuthor(): void {
+    const dialogRef = this.dialog.open(AuthorComponent, { width: '600px' });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result?.data) {
+        this.AuthorsService.create(result.data)
+          .pipe(
+            tap(() => {
+              this.refresh.update((v) => v + 1);
+            })
+          )
+          .subscribe();
+      }
+    });
+  }
+
+  public openDialog(author: Author): void {
+    const dialogRef = this.dialog.open(AuthorComponent, { width: '600px' });
 
     // ส่งข้อมูลไป dialog
     dialogRef.componentInstance.author = author;
 
-    dialogRef.afterClosed().subscribe((result)=>{
+    dialogRef.afterClosed().subscribe((result) => {
       // เรียกใช้ service update
-      if (result?.method == 'update'){
-        this.AuthorsService.update(author.id,result).pipe(tap(()=>{
-        this.refresh.update((v)=>
-          v+1
-        )
-      })).subscribe();
-      }else if (result?.method == 'delete'){
-        this.AuthorsService.delete(author.id).pipe(tap(()=>{
-          this.refresh.update((v)=>
-            v+1
+      if (result?.method == 'update') {
+        this.AuthorsService.update(author.id, result.data)
+          .pipe(
+            tap(() => {
+              this.refresh.update((v) => v + 1);
+            })
           )
-        })).subscribe();
+          .subscribe();
+      } else if (result?.method == 'delete') {
+        this.AuthorsService.delete(author.id)
+          .pipe(
+            tap(() => {
+              this.refresh.update((v) => v + 1);
+            })
+          )
+          .subscribe();
       }
-    })
+    });
   }
 }

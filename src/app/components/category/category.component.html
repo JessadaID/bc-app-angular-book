@@ -1,11 +1,11 @@
 <div class="p-8">
   <h2 class="font-bold text-2xl">Edit Category</h2>
-  <form [formGroup]="categoryForm" (ngSubmit)="updateCategory()">
+  <form [formGroup]="categoryForm" (ngSubmit)="category ? updateCategory() : createCategory()">
     <div>
       <label class="block text-sm font-medium text-gray-700 my-2">Category Name</label>
       <input
         type="text"
-        id="authorname"
+        id="categoryname"
         placeholder="Enter category name"
         formControlName="name"
         class="w-full px-4 py-3 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
@@ -16,7 +16,7 @@
       <label class="block text-sm font-medium text-gray-700 my-2">description</label>
       <textarea
         formControlName="description"
-        id="bookdescription"
+        id="categorydescription"
         rows="5"
         cols="40"
         placeholder="Enter your comments here..."
@@ -25,10 +25,10 @@
     </div>
 
     <div>
-      <label class="block text-sm font-medium text-gray-700 my-2">Author Image url</label>
+      <label class="block text-sm font-medium text-gray-700 my-2">Category Image url</label>
       <input
         type="text"
-        id="authorimage"
+        id="categoryimage"
         placeholder="example : https://picture123.com"
         formControlName="image_url"
         class="w-full px-4 py-3 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
@@ -57,7 +57,7 @@
           type="submit"
           class="border border-black hover:text-white hover:bg-black transition-colors text-black py-2 px-4 my-2"
         >
-          Save Category
+          {{ category ? "Save Category":"Add Category"}}
         </button>
       </div>
     </div>

@@ -1,6 +1,6 @@
 <div class="p-8">
-  <h2 class="font-bold text-2xl">Edit Book</h2>
-  <form [formGroup]="bookForm" (ngSubmit)="updateBook()">
+  <h2 class="font-bold text-2xl">{{book ? 'Edit' : 'Add'}} Book</h2>
+  <form [formGroup]="bookForm" (ngSubmit)="book ? updateBook() : createBook()">
     <div>
       <label class="block text-sm font-medium text-gray-700 my-2">Book Name</label>
       <input
@@ -25,6 +25,28 @@
     </div>
 
     <div>
+      <label class="block text-sm font-medium text-gray-700 my-2">Image URL</label>
+      <input
+        type="text"
+        id="image_url"
+        placeholder="Enter image URL"
+        formControlName="image_url"
+        class="w-full px-4 py-3 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+      />
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium text-gray-700 my-2">Price</label>
+      <input
+        type="number"
+        id="price"
+        placeholder="Enter price"
+        formControlName="price"
+        class="w-full px-4 py-3 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+      />
+    </div>  
+
+    <div>
       <label class="block text-sm font-medium text-gray-700 my-2">Category</label>
       <select
         formControlName="category_id"
@@ -36,6 +58,23 @@
         }
       </select>
     </div>
+<!-- 
+    <div>
+      <label class="block text-sm font-medium text-gray-700 my-2">Authors</label>
+      <select
+        formControlName="authors"
+        multiple
+        class="w-full px-4 py-3 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+        size="5"
+      >
+        @for (author of authors(); track author.id){
+        <option [value]="author">{{ author.name }}</option>
+        }
+      </select>
+      <p class="text-xs text-gray-500 mt-1">
+        กด Ctrl (Windows) หรือ Cmd (Mac) + Click เพื่อเลือกหลายรายการ
+      </p>
+    </div> -->
 
     <div class="flex justify-between">
       <div>
@@ -59,7 +98,7 @@
           type="submit"
           class="border border-black hover:text-white hover:bg-black transition-colors text-black py-2 px-4 my-2"
         >
-          Save Book
+          {{ book ? 'Save Book' : 'Add Book' }}
         </button>
       </div>
     </div>

@@ -15,7 +15,7 @@ import { switchMap, tap } from 'rxjs';
 })
 export class BooksComponent {
   private readonly bookService = inject(BooksService);
-  private readonly dialogRef = inject(MatDialog);
+  private readonly dialog = inject(MatDialog);
 
   private refresh = signal(0);
   public books = toSignal(
@@ -24,16 +24,31 @@ export class BooksComponent {
       initialValue: [],
     }
   );
+   public createBook(): void {
+     const dialogRef = this.dialog.open(BookComponent, { width: '600px',height:'600px' });
  
+     dialogRef.afterClosed().subscribe((result) => {
+       if (result?.data) {
+         this.bookService
+           .create(result.data)
+           .pipe(
+             tap(() => {
+               this.refresh.update((v) => v + 1);
+             })
+           )
+           .subscribe();
+       }
+     });
+   }
 
   openBookDialog(book: Book): void {
-    const dialogRef = this.dialogRef.open(BookComponent, {width:'600px'})
+    const dialogRef = this.dialog.open(BookComponent, {width:'600px',height:'600px'})
     // ส่งข้อมูลไป dialog
     dialogRef.componentInstance.book = book;
     dialogRef.afterClosed().subscribe((result)=>{
-      
+
       if (result?.method == 'update'){
-        this.bookService.update(book.id,result).pipe(tap(()=>{
+        this.bookService.update(book.id,result?.data).pipe(tap(()=>{
         this.refresh.update((v)=>
           v+1
         )

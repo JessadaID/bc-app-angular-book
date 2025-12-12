@@ -6,6 +6,7 @@ import { Book } from '../../interfaces/book';
 import { FormsModule, FormBuilder , ReactiveFormsModule, FormGroup, Validators } from '@angular/forms';
 import { CategoriesService } from '../../services/categories.service';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { AuthorsService } from '../../services/authors.service';
 @Component({
   selector: 'app-book.component',
   imports: [FormsModule,ReactiveFormsModule],
@@ -20,12 +21,17 @@ export class BookComponent implements OnInit{
   private readonly categoryService = inject(CategoriesService);
   public categories  = toSignal(this.categoryService.index())
   
+  // private readonly authorService = inject(AuthorsService)
+  // public authors = toSignal(this.authorService.index())
+
   private readonly dialog = inject(MatDialogRef)
   private readonly fb = inject(FormBuilder);
 
   ngOnInit(): void {
     this.initForm();
   }
+
+  
   public closeDialog():void{
     this.dialog.close()
   }
@@ -35,13 +41,24 @@ export class BookComponent implements OnInit{
       title:['',Validators.required],
       category_id:['',Validators.required],
       description:[''],
+      image_url:[''],
+      price:['',Validators.required],
+      // author_ids:[[]],
      })
 
      if (this.book){
       this.bookForm.patchValue(this.book);
-      // console.log(this.bookForm.value)
+      console.log(this.bookForm.value)
      }
 
+  }
+  public createBook():void{
+    console.log(this.bookForm.value)
+    this.dialog.close(
+      {
+        data:this.bookForm.value
+      }
+    )
   }
 
   public updateBook():void{

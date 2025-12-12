@@ -1,12 +1,11 @@
 <body class="bg-white text-black">
   <!-- Header -->
   <header class="border-b border-black">
-    <div class="max-w-7xl mx-auto px-6 py-8">
+    <div class="max-w-7xl mx-auto px-6 py-8 flex justify-between align-middle">
       <h1 class="text-4xl font-bold tracking-tight">CATEGORIES</h1>
-      <p class="mt-2 text-sm opacity-70">Explore books by genre and topic</p>
+      <button (click)="createCategory()" class="py-2 px-4 border hover:bg-black hover:text-white transition-colors">Create Category</button>
     </div>
   </header>
-
   <!-- Main Content -->
   <main class="max-w-7xl mx-auto px-6 py-12">
     <!-- Search -->

@@ -37,6 +37,14 @@ export class CategoryComponent {
 
   }
 
+  public createCategory():void{
+    this.dialog.close(
+      {
+        data:this.categoryForm.value
+      }
+    )
+  }
+
   public updateCategory():void{
     this.dialog.close(
       {
